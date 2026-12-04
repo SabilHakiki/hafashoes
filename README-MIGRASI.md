@@ -1,11 +1,11 @@
 # Migrasi HafaShoes ke Laravel + React
 
-Folder ini sekarang berisi dua aplikasi baru di samping aplikasi CodeIgniter 4 lama:
+Folder ini berisi dua aplikasi (aplikasi CodeIgniter 4 lama sudah dihapus):
 
-- `Backend-laravel/` — REST API Laravel 12 + Sanctum + SQLite.
-- `Frontend-react/` — React 19 + Vite + Tailwind CSS 4 + Axios + React Router.
+- `Backend-hafa/` — REST API Laravel 12 + Sanctum + SQLite.
+- `Frontend-hafa/` — React 19 + Vite + Tailwind CSS 4 + Axios + React Router.
 
-Aplikasi CI4 lama di root (`app/`, `public/`, `spark`, dll.) tidak diubah dan tetap bisa dijalankan seperti biasa.
+Aplikasi CI4 lama di root (`app/`, `public/`, `spark`, dll.) sudah dihapus; salinannya ada di backup lokal `C:\CODE\Hafa-CI4-backup\`. Dump SQL CI4 `db_hafa.sql` tetap disimpan di root sebagai data (Laravel memakai SQLite sendiri di `Backend-hafa/database/`).
 
 ## Menjalankan Backend
 
@@ -14,7 +14,7 @@ Aplikasi CI4 lama di root (`app/`, `public/`, `spark`, dll.) tidak diubah dan te
 Herd sudah terpasang dan backend sudah di-link dengan nama `hafa-api`:
 
 ```powershell
-cd C:\Laravel\Hafa\Backend-laravel
+cd C:\CODE\Hafa\Backend-hafa
 herd link hafa-api
 ```
 
@@ -29,7 +29,7 @@ herd unlink hafa-api
 ### Opsi B — `php artisan serve`
 
 ```powershell
-cd C:\Laravel\Hafa\Backend-laravel
+cd C:\CODE\Hafa\Backend-hafa
 composer install
 copy .env.example .env        # hanya jika .env belum ada
 php artisan key:generate      # hanya jika APP_KEY masih kosong
@@ -38,9 +38,9 @@ php artisan storage:link
 php artisan serve
 ```
 
-API berjalan di `http://127.0.0.1:8000` dengan prefix `/api`. Jika memakai opsi ini, ubah `APP_URL` di `Backend-laravel/.env` menjadi `http://127.0.0.1:8000`.
+API berjalan di `http://127.0.0.1:8000` dengan prefix `/api`. Jika memakai opsi ini, ubah `APP_URL` di `Backend-hafa/.env` menjadi `http://127.0.0.1:8000`.
 
-Database memakai SQLite di `Backend-laravel/database/database.sqlite` untuk kedua opsi.
+Database memakai SQLite di `Backend-hafa/database/database.sqlite` untuk kedua opsi.
 
 ### Akun demo
 
@@ -53,12 +53,12 @@ Database memakai SQLite di `Backend-laravel/database/database.sqlite` untuk kedu
 ## Menjalankan Frontend
 
 ```powershell
-cd C:\Laravel\Hafa\Frontend-react
+cd C:\CODE\Hafa\Frontend-hafa
 npm install
 npm run dev
 ```
 
-Frontend berjalan di `http://localhost:5173`. Alamat API diatur lewat `Frontend-react/.env`:
+Frontend berjalan di `http://localhost:5173`. Alamat API diatur lewat `Frontend-hafa/.env`:
 
 ```env
 # Samakan dengan APP_URL backend.
@@ -84,16 +84,16 @@ Jika backend dijalankan lewat `php artisan serve`, ganti nilainya menjadi `http:
 
 Semua kunci bersifat opsional. Tanpa kunci, aplikasi tetap berjalan memakai mode demo:
 
-- **Midtrans** — tanpa `MIDTRANS_SERVER_KEY`/`MIDTRANS_CLIENT_KEY`, halaman pesanan menampilkan tombol simulasi pembayaran (`Berhasil` / `Tertunda` / `Gagal`). Isi kunci di `Backend-laravel/.env` untuk memakai Snap sandbox/production.
+- **Midtrans** — tanpa `MIDTRANS_SERVER_KEY`/`MIDTRANS_CLIENT_KEY`, halaman pesanan menampilkan tombol simulasi pembayaran (`Berhasil` / `Tertunda` / `Gagal`). Isi kunci di `Backend-hafa/.env` untuk memakai Snap sandbox/production.
 - **RajaOngkir** — tanpa `RAJAONGKIR_API_KEY`, checkout memakai daftar kota dan tarif default (toko gratis, POS Rp7.000, JNE Rp12.000). Isi kunci + `RAJAONGKIR_ORIGIN_CITY_ID` untuk tarif real-time.
 - **Tracking** — isi `RAJAONGKIR_TRACKING_URL`/`RAJAONGKIR_TRACKING_KEY` bila punya endpoint lacak resi. Tanpa itu, pelacakan memakai riwayat status pesanan.
 
-Contoh variabel ada di `Backend-laravel/.env.example`.
+Contoh variabel ada di `Backend-hafa/.env.example`.
 
 ## Struktur Penting
 
 ```text
-Backend-laravel/
+Backend-hafa/
   app/Http/Controllers/Api/   # controller API
   app/Http/Resources/         # format response JSON
   app/Models/                 # model Eloquent
@@ -106,7 +106,7 @@ Backend-laravel/
   database/seeders/           # data demo
   public/products/            # gambar produk
 
-Frontend-react/
+Frontend-hafa/
   src/api.js                  # instance Axios + token interceptor
   src/context/                # AuthContext & ToastContext
   src/components/             # halaman publik, user, admin, notifikasi
